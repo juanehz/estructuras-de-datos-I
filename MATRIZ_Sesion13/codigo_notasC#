@@ -1,0 +1,118 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Declaracion de la matriz
+        double[,] notas = new double[5, 3];
+
+        double sumaGeneral = 0;
+        double mejorPromedio = -1;
+        int mejorEstudiante = 0;
+        int aprobados = 0;
+        int reprobados = 0;
+
+        // 1. Solicitar las calificaciones por teclado
+        for (int i = 0; i < notas.GetLength(0); i++)
+        {
+            Console.WriteLine("\nEstudiante " + (i + 1));
+
+            for (int j = 0; j < notas.GetLength(1); j++)
+            {
+                double nota;
+
+                // 2. Validar las calificaciones
+                Console.Write("Ingrese nota del corte " + (j + 1) + ": ");
+
+                while (!double.TryParse(Console.ReadLine(), out nota)
+                       || !(nota >= 0 && nota <= 5))
+                {
+                    Console.Write("Nota invalida. Ingrese nuevamente: ");
+                }
+
+                notas[i, j] = nota;
+            }
+        }
+
+        // 3. Mostrar la matriz completa
+        Console.WriteLine("\nMATRIZ DE CALIFICACIONES");
+        Console.WriteLine("Corte 1\tCorte 2\tCorte 3");
+
+        for (int i = 0; i < notas.GetLength(0); i++)
+        {
+            for (int j = 0; j < notas.GetLength(1); j++)
+            {
+                Console.Write(notas[i, j] + "\t");
+            }
+
+            Console.WriteLine();
+        }
+
+        // 4. Calcular el promedio de cada estudiante
+        Console.WriteLine("\nPROMEDIOS POR ESTUDIANTE");
+
+        for (int i = 0; i < notas.GetLength(0); i++)
+        {
+            double suma = 0;
+
+            for (int j = 0; j < notas.GetLength(1); j++)
+            {
+                suma += notas[i, j];
+            }
+
+            double promedio = suma / notas.GetLength(1);
+
+            Console.WriteLine($"Estudiante {i + 1}: {promedio:F2}");
+
+            // 5. Identificar el mejor promedio
+            if (promedio > mejorPromedio)
+            {
+                mejorPromedio = promedio;
+                mejorEstudiante = i + 1;
+            }
+
+            sumaGeneral += suma;
+
+            // Contabilizar aprobados y reprobados
+            if (promedio >= 3.0)
+            {
+                aprobados++;
+            }
+            else
+            {
+                reprobados++;
+            }
+        }
+
+        // Mostrar el estudiante con mejor promedio
+        Console.WriteLine("\nMEJOR ESTUDIANTE");
+        Console.WriteLine($"Estudiante {mejorEstudiante}: {mejorPromedio:F2}");
+
+        // 6. Calcular el promedio general del grupo
+        double promedioGeneral = sumaGeneral / notas.Length;
+
+        Console.WriteLine($"\nPromedio general: {promedioGeneral:F2}");
+
+        // 7. Mostrar aprobados y reprobados
+        Console.WriteLine("Aprobados: " + aprobados);
+        Console.WriteLine("Reprobados: " + reprobados);
+
+        // 8. Calcular el promedio de cada corte
+        Console.WriteLine("\nPROMEDIOS POR CORTE");
+
+        for (int j = 0; j < notas.GetLength(1); j++)
+        {
+            double sumaCorte = 0;
+
+            for (int i = 0; i < notas.GetLength(0); i++)
+            {
+                sumaCorte += notas[i, j];
+            }
+
+            double promedioCorte = sumaCorte / notas.GetLength(0);
+
+            Console.WriteLine($"Corte {j + 1}: {promedioCorte:F2}");
+        }
+    }
+}
